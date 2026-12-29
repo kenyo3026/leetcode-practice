@@ -1,18 +1,17 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        walk = deque([])
-        l, max_l = 0, 0
+        max_len = 0
+        substring = []
+        left = 0
 
-        for char in s:
-            if not char in walk:
-                walk.append(char)
-                l += 1
-                max_l = max(max_l, l)
-            else:
-                while char in walk:
-                    walk.popleft()
-                    l -= 1
-                walk.append(char)
-                l += 1
+        for right, char in enumerate(s):
 
-        return max_l
+            if char in substring:
+                idx = substring.index(char)
+                left = idx + 1
+                substring = substring[left:]
+
+            substring.append(char)
+            max_len = max(max_len, len(substring))
+
+        return max_len
