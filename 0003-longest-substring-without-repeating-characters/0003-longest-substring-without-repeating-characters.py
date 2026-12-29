@@ -3,7 +3,7 @@ class Solution:
         walk = deque([])
         l, max_l = 0, 0
 
-        for i, char in enumerate(s):
+        for char in s:
             if not char in walk:
                 walk.append(char)
                 l += 1
