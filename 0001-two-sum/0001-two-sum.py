@@ -1,11 +1,12 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hash = {}
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        hash_table = {}
+        out = []
 
-        for i in range(len(nums)):
-            diff = target - nums[i]
+        for i, num in enumerate(nums):
+            diff = target - num
 
-            if diff in hash:
-                return [hash[diff], i]
+            if diff in hash_table:
+                return [i, hash_table[diff]]
 
-            hash[nums[i]] = i
+            hash_table[num] = i
