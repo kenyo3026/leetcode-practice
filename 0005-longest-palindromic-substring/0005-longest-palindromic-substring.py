@@ -10,10 +10,10 @@ class Solution:
                 right += 1
             return s[left+1:right]
 
-        max_str = s[0]
+        max_subs = s[0]
         for i in range(n):
             odd = expand(i, i)
             even = expand(i, i+1)
-            max_str = max(max_str, odd, even, key=len)
+            max_subs = max(max_subs, odd, even, key=len)
 
-        return max_str
+        return max_subs
